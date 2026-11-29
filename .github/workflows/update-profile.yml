@@ -1,0 +1,56 @@
+name: Update Profile Showcase
+
+on:
+  schedule:
+    # Daily at 20:00 UTC (04:00 CST)
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/update_profile.py"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Refresh Project Cards, Metrics Ribbon & Snake
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh Editorial Metrics & Project Cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: r-y-ren
+        run: python3 scripts/update_profile.py --assets-dir assets
+
+      - name: Generate Contribution Grid Snake (Dark & Light)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: r-y-ren
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          outputs: |
+            assets/snake-dark.svg?color_snake=#e6b87d&color_dots=#161b22,#243449,#385370,#577b9e,#89aecf
+            assets/snake-light.svg?color_snake=#b88644&color_dots=#edf1f5,#cddae7,#97b3cc,#5f84a6,#385878
+
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tagline-*.svg assets/metrics-*.svg assets/focus-*.svg assets/projects/*.svg assets/snake-*.svg
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile metrics & contribution snake [skip ci]"
+          git push

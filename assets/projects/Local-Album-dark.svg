@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 128" width="432" height="128" role="img" aria-label="Local-Album">
+  <defs>
+    <linearGradient id="sheen_Local-Album_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cardClip_Local-Album_dark">
+      <rect x="1" y="1" width="430" height="126" rx="11"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    @keyframes barBreath {
+      0%, 100% { opacity: 0.42; }
+      50%      { opacity: 1.0; }
+    }
+    @keyframes foilSweep {
+      0%   { transform: translateX(-160px) skewX(-22deg); }
+      24%  { transform: translateX(520px) skewX(-22deg); }
+      100% { transform: translateX(520px) skewX(-22deg); }
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-1.8px); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.6; }
+      50%      { opacity: 1; }
+    }
+    .bar   { animation: barBreath 4.2s ease-in-out 1.50s infinite; }
+    .foil  { animation: foilSweep 8.4s ease-in-out 2.80s infinite; }
+    .iflt  { animation: iconFloat 3.8s ease-in-out 1.50s infinite; }
+    .ldot  { animation: dotPulse 3.4s ease-in-out 1.50s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .foil, .iflt, .ldot { animation: none; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="430" height="126" rx="11" fill="#111720" stroke="#222d3b" stroke-width="1"/>
+  <g clip-path="url(#cardClip_Local-Album_dark)">
+    <rect class="foil" x="0" y="0" width="120" height="128" fill="url(#sheen_Local-Album_dark)"/>
+  </g>
+
+  <!-- Quiet breathing watercolor accent stripe -->
+  <rect class="bar" x="1" y="18" width="3" height="92" rx="1.5" fill="#dfb47a"/>
+
+  <!-- Header Row -->
+  <g transform="translate(20, 19)">
+    <g class="iflt" fill="none" stroke="#dfb47a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2.6" width="12" height="10.8" rx="2"/><circle cx="5.7" cy="6.1" r="1.1"/><path d="M14 10.6 L10.7 7.4 L4.5 13.4"/>
+    </g>
+  </g>
+  <text x="44" y="32" class="sans" font-size="14.5" font-weight="600" fill="#e6edf5">Local-Album</text>
+
+  <!-- Subtle Right Pill -->
+  <rect x="358" y="16" width="54" height="22" rx="11" fill="#182230" stroke="#273548" stroke-width="1"/>
+  <text x="385.0" y="30.5" text-anchor="middle" class="mono" font-size="10.5" fill="#dfb47a">★ 2</text>
+
+  <!-- Bilingual Description -->
+  <text x="20" y="59" class="sans" font-size="12" fill="#e6edf5" opacity="0.9">Fully offline Android smart photo manager &amp; on-device AI</text>
+  <text x="20" y="80" class="sans" font-size="11.5" fill="#95a3b5">纯本地离线 Android 智能相册，索引搜索与 AI 零云端运行</text>
+
+  <!-- Bottom Meta Row -->
+  <line x1="20" y1="96" x2="412" y2="96" stroke="#1d2735" stroke-width="1"/>
+  <circle class="ldot" cx="25" cy="111" r="3.8" fill="#9b7ee0"/>
+  <text x="35" y="114.5" class="mono" font-size="11" fill="#95a3b5">Kotlin · Java</text>
+  <text x="412" y="114.5" text-anchor="end" class="mono" font-size="10.5" fill="#6e7c8e">On-Device AI</text>
+</svg>
