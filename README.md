@@ -8,11 +8,13 @@
 
 ### renyxin · 千心の鱼
 
+<!-- TAGLINE:START -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tagline-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/tagline-light.svg" />
   <img alt="Dynamic Nanjing observatory greeting and role tagline" src="./assets/tagline-dark.svg" width="100%" />
 </picture>
+<!-- TAGLINE:END -->
 
 CS undergrad at **NJUPT** (Nanjing) — building verifiable AI Agent workflows, offline on-device AI, and self-hosted hardware systems.
 

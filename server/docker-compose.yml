@@ -1,0 +1,19 @@
+services:
+  observatory:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    container_name: gh-observatory
+    restart: unless-stopped
+    environment:
+      - PORT=8080
+      - OBS_LAT=32.0603
+      - OBS_LON=118.7969
+      - OBS_CITY_EN=NANJING
+      - OBS_CITY_ZH=南京
+      - WEATHER_TTL_SEC=900
+    ports:
+      # Bind to localhost when behind Nginx/Caddy on the host
+      - "127.0.0.1:8080:8080"
+    mem_limit: 96m
+    cpus: 0.5

@@ -768,6 +768,7 @@ def main() -> int:
     parser.add_argument("--readme", type=Path, default=Path("README.md"))
     parser.add_argument("--assets-dir", type=Path, default=Path("assets"))
     parser.add_argument("--phase", default="auto", choices=["auto", "dawn", "day", "dusk", "night"])
+    parser.add_argument("--skip-scene", action="store_true", help="Do not touch README banner or tagline SVGs (server mode)")
     args = parser.parse_args()
 
     phase = detect_phase(args.phase)
@@ -786,10 +787,11 @@ def main() -> int:
     proj_dir = assets / "projects"
     proj_dir.mkdir(parents=True, exist_ok=True)
 
-    readme_changed = update_readme_scene(args.readme, phase)
+    readme_changed = False if args.skip_scene else update_readme_scene(args.readme, phase)
 
     for mode in ("dark", "light"):
-        (assets / f"tagline-{mode}.svg").write_text(render_tagline_svg(phase, mode), encoding="utf-8")
+        if not args.skip_scene:
+            (assets / f"tagline-{mode}.svg").write_text(render_tagline_svg(phase, mode), encoding="utf-8")
         (assets / f"focus-{mode}.svg").write_text(render_focus_svg(mode), encoding="utf-8")
         (assets / f"metrics-{mode}.svg").write_text(render_metrics_ribbon(metrics, mode), encoding="utf-8")
         for idx, proj in enumerate(FEATURED_PROJECTS):
@@ -799,7 +801,7 @@ def main() -> int:
             )
 
     print(
-        f"Updated time-dynamic profile for {USERNAME}: phase={phase}, "
+        f"Updated profile assets for {USERNAME}: phase={phase}, skip_scene={args.skip_scene}, "
         f"readme_changed={readme_changed}, contributions={metrics['total_contributions']}."
     )
     return 0
