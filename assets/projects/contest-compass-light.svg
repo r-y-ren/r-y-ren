@@ -43,10 +43,8 @@
     <rect class="foil" x="0" y="0" width="120" height="128" fill="url(#sheen_contest-compass_light)"/>
   </g>
 
-  <!-- Quiet breathing watercolor accent stripe -->
   <rect class="bar" x="1" y="18" width="3" height="92" rx="1.5" fill="#385878"/>
 
-  <!-- Header Row -->
   <g transform="translate(20, 19)">
     <g class="iflt" fill="none" stroke="#385878" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M2.5 3.2h4.2a2.2 2.2 0 0 1 1.3.5 2.2 2.2 0 0 1 1.3-.5h4.2v9.6H9.3a1.8 1.8 0 0 0-1.3.6 1.8 1.8 0 0 0-1.3-.6H2.5z"/><line x1="8" y1="3.7" x2="8" y2="13.4"/>
@@ -54,15 +52,12 @@
   </g>
   <text x="44" y="32" class="sans" font-size="14.5" font-weight="600" fill="#1b2430">contest-compass</text>
 
-  <!-- Subtle Right Pill -->
   <rect x="322" y="16" width="90" height="22" rx="11" fill="#f1f5f9" stroke="#d6e0eb" stroke-width="1"/>
   <text x="367.0" y="30.5" text-anchor="middle" class="mono" font-size="10.5" fill="#546375">Automation</text>
 
-  <!-- Bilingual Description -->
   <text x="20" y="59" class="sans" font-size="12" fill="#1b2430" opacity="0.9">Competition intelligence KB &amp; traceable doc/PPT pipeline</text>
   <text x="20" y="80" class="sans" font-size="11.5" fill="#546375">「竞赛罗盘」赛事知识库自动化、参考方案与可溯源文档产线</text>
 
-  <!-- Bottom Meta Row -->
   <line x1="20" y1="96" x2="412" y2="96" stroke="#e6ecf3" stroke-width="1"/>
   <circle class="ldot" cx="25" cy="111" r="3.8" fill="#5889b5"/>
   <text x="35" y="114.5" class="mono" font-size="11" fill="#546375">Python · Typst</text>

@@ -45,7 +45,6 @@
     <rect class="glint" x="0" y="0.5" width="240" height="2" fill="url(#topGlint_dark)"/>
   </g>
 
-  <!-- Pillar 1: AI Agent Engineering -->
   <g>
     <g transform="translate(22, 26)" fill="none" stroke="#7fa4c8" stroke-width="1.5" stroke-linecap="round">
       <path d="M5.2 4h5.6M4.5 5.6l2.6 4.8M11.5 5.6L8.9 10.4" opacity="0.55"/>
@@ -59,7 +58,6 @@
 
   <line x1="293.3" y1="18" x2="293.3" y2="68" stroke="#1d2735" stroke-width="1"/>
 
-  <!-- Pillar 2: Embedded & Self-Hosted -->
   <g>
     <g transform="translate(315, 26)" fill="none" stroke="#dfb47a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/>
@@ -72,7 +70,6 @@
 
   <line x1="586.7" y1="18" x2="586.7" y2="68" stroke="#1d2735" stroke-width="1"/>
 
-  <!-- Pillar 3: On-Device Local AI -->
   <g>
     <g transform="translate(609, 26)" fill="none" stroke="#7fa4c8" stroke-width="1.5" stroke-linecap="round">
       <rect x="4" y="1.8" width="8" height="12.4" rx="1.8"/>

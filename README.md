@@ -1,19 +1,17 @@
+<!-- SCENE:START -->
 <p align="center">
-  <a href="https://renyxin.cc" title="renyxin.cc">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.webp" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.webp" />
-      <img alt="renyxin · 千心の鱼" src="./assets/banner-dark.webp" width="100%" />
-    </picture>
+  <a href="https://renyxin.cc" title="renyxin.cc · Good Day · 清透白昼 (UTC+8)">
+    <img alt="renyxin · 千心の鱼 — Good Day · 清透白昼" src="./assets/scenes/banner-day.webp" width="100%" />
   </a>
 </p>
+<!-- SCENE:END -->
 
 ### renyxin · 千心の鱼
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tagline-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/tagline-light.svg" />
-  <img alt="Dynamic role tagline" src="./assets/tagline-dark.svg" width="100%" />
+  <img alt="Dynamic Nanjing observatory greeting and role tagline" src="./assets/tagline-dark.svg" width="100%" />
 </picture>
 
 CS undergrad at **NJUPT** (Nanjing) — building verifiable AI Agent workflows, offline on-device AI, and self-hosted hardware systems.

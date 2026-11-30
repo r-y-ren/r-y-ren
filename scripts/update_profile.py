@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Generate animated dark & light editorial SVGs for r-y-ren's GitHub Profile.
+"""Generate time-dynamic & theme-adaptive animated editorial assets for r-y-ren.
 
-Zero external dependencies. Pure CSS @keyframes animations compatible with GitHub's
-raw/Camo SVG sanitizer (no scripts, no external resources, respects reduced-motion).
+Switches the panoramic coastal observatory banner and celestial greeting across
+four Beijing Time (UTC+8) phases:
+  - dawn  (05:00 - 08:59 CST)
+  - day   (09:00 - 16:59 CST)
+  - dusk  (17:00 - 19:59 CST)
+  - night (20:00 - 04:59 CST)
+
+Zero external dependencies. Pure CSS @keyframes animations compatible with GitHub CSP.
 """
 
 from __future__ import annotations
@@ -11,12 +17,14 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "r-y-ren")
+CST = dt.timezone(dt.timedelta(hours=8))
 
 EXCLUDED_LANG_REPOS = {
     "contest-compass-kbraw",
@@ -25,6 +33,45 @@ EXCLUDED_LANG_REPOS = {
 }
 EXCLUDED_LANGS = {"PowerShell", "Batchfile", "Makefile", "Dockerfile", "HTML", "CSS", "SCSS"}
 PER_REPO_CAP_BYTES = 350_000
+
+PHASES = {
+    "dawn": {
+        "banner": "./assets/scenes/banner-dawn.webp",
+        "title_en": "Good Morning",
+        "title_zh": "黎明晨曦",
+        "status_zh": "晨雾未散，南京观测站开启新的一天",
+        "badge": "NANJING · DAWN (UTC+8)",
+        "zh_x": 124,
+        "icon": "dawn",
+    },
+    "day": {
+        "banner": "./assets/scenes/banner-day.webp",
+        "title_en": "Good Day",
+        "title_zh": "清透白昼",
+        "status_zh": "海风晴空，专注编码与系统打磨",
+        "badge": "NANJING · DAY (UTC+8)",
+        "zh_x": 100,
+        "icon": "day",
+    },
+    "dusk": {
+        "banner": "./assets/scenes/banner-dusk.webp",
+        "title_en": "Golden Hour",
+        "title_zh": "琥珀暮色",
+        "status_zh": "晚霞铺满海面，灯塔与提灯渐次亮起",
+        "badge": "NANJING · DUSK (UTC+8)",
+        "zh_x": 120,
+        "icon": "dusk",
+    },
+    "night": {
+        "banner": "./assets/scenes/banner-night.webp",
+        "title_en": "Starry Night",
+        "title_zh": "银河星夜",
+        "status_zh": "深空观测时刻，提灯映照代码与星轨",
+        "badge": "NANJING · NIGHT (UTC+8)",
+        "zh_x": 124,
+        "icon": "night",
+    },
+}
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -79,16 +126,6 @@ THEMES = {
         "sheen": "#ffffff",
         "sheen_op": "0.06",
         "live_dot": "#7fa4c8",
-        "snake_head": "#e6b87d",
-        "snake_body": "#d4a36a",
-        "snake_tail": "#9a754c",
-        "dots": {
-            "NONE": "#161b22",
-            "FIRST_QUARTILE": "#243449",
-            "SECOND_QUARTILE": "#385370",
-            "THIRD_QUARTILE": "#577b9e",
-            "FOURTH_QUARTILE": "#89aecf",
-        },
     },
     "light": {
         "surface": "#fbfcfe",
@@ -105,16 +142,6 @@ THEMES = {
         "sheen": "#9c6d32",
         "sheen_op": "0.07",
         "live_dot": "#385878",
-        "snake_head": "#9c6d32",
-        "snake_body": "#b88644",
-        "snake_tail": "#d1aa73",
-        "dots": {
-            "NONE": "#edf1f5",
-            "FIRST_QUARTILE": "#cddae7",
-            "SECOND_QUARTILE": "#97b3cc",
-            "THIRD_QUARTILE": "#5f84a6",
-            "FOURTH_QUARTILE": "#385878",
-        },
     },
 }
 
@@ -229,6 +256,21 @@ ICONS = {
 }
 
 
+def detect_phase(explicit: str | None = None) -> str:
+    if explicit and explicit != "auto":
+        if explicit not in PHASES:
+            raise ValueError(f"Unknown phase: {explicit}")
+        return explicit
+    hour = dt.datetime.now(CST).hour
+    if 5 <= hour < 9:
+        return "dawn"
+    if 9 <= hour < 17:
+        return "day"
+    if 17 <= hour < 20:
+        return "dusk"
+    return "night"
+
+
 def fetch_graphql(username: str, token: str) -> dict:
     payload = json.dumps(
         {"query": GRAPHQL_QUERY, "variables": {"login": username}}
@@ -309,7 +351,7 @@ def compute_metrics(data: dict) -> dict:
             "color": LANG_COLORS["Other"],
         })
 
-    latest_date = days[-1]["date"] if days else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    latest_date = days[-1]["date"] if days else dt.datetime.now(CST).strftime("%Y-%m-%d")
 
     return {
         "total_contributions": cal["totalContributions"],
@@ -325,18 +367,77 @@ def compute_metrics(data: dict) -> dict:
     }
 
 
-def render_tagline_svg(mode: str) -> str:
-    """Animated rotating role/status ribbon echoing renyxin.cc's Hero typewriter."""
+def update_readme_scene(readme_path: Path, phase: str) -> bool:
+    """Update the active panoramic scene path in README.md for 0-lag GitHub CDN switching."""
+    info = PHASES[phase]
+    content = readme_path.read_text(encoding="utf-8")
+    scene_block = (
+        f"<!-- SCENE:START -->\n"
+        f'<p align="center">\n'
+        f'  <a href="https://renyxin.cc" title="renyxin.cc · {info["title_en"]} · {info["title_zh"]} (UTC+8)">\n'
+        f'    <img alt="renyxin · 千心の鱼 — {info["title_en"]} · {info["title_zh"]}" src="{info["banner"]}" width="100%" />\n'
+        f'  </a>\n'
+        f'</p>\n'
+        f"<!-- SCENE:END -->"
+    )
+    updated, count = re.subn(
+        r"<!-- SCENE:START -->.*?<!-- SCENE:END -->",
+        scene_block,
+        content,
+        flags=re.DOTALL,
+    )
+    if count == 0:
+        raise RuntimeError("SCENE markers not found in README.md")
+    if updated != content:
+        readme_path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
+def render_phase_icon(phase: str, color: str) -> str:
+    if phase == "dawn":
+        return (
+            f'<g class="celestial" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round">'
+            f'<path d="M5 19a5 5 0 0 1 10 0"/>'
+            f'<line x1="2.5" y1="19" x2="17.5" y2="19"/>'
+            f'<line x1="10" y1="9.5" x2="10" y2="11.5"/>'
+            f'<line x1="5.2" y1="11.5" x2="6.6" y2="12.9"/>'
+            f'<line x1="14.8" y1="11.5" x2="13.4" y2="12.9"/>'
+            f'</g>'
+        )
+    if phase == "day":
+        return (
+            f'<g class="celestial" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round">'
+            f'<circle cx="10" cy="16" r="3.4"/>'
+            f'<path d="M10 9.6v1.6M10 20.8v1.6M3.6 16h1.6M14.8 16h1.6M5.5 11.5l1.1 1.1M13.4 19.4l1.1 1.1M14.5 11.5l-1.1 1.1M6.6 19.4l-1.1 1.1"/>'
+            f'</g>'
+        )
+    if phase == "dusk":
+        return (
+            f'<g class="celestial" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round">'
+            f'<path d="M5.2 18.2a4.8 4.8 0 0 1 9.6 0"/>'
+            f'<line x1="2.5" y1="18.2" x2="17.5" y2="18.2"/>'
+            f'<line x1="5.5" y1="21.2" x2="14.5" y2="21.2" opacity="0.6"/>'
+            f'</g>'
+        )
+    # night
+    return (
+        f'<path class="celestial" d="M10 9 L11.5 14.5 L17 16 L11.5 17.5 L10 23 L8.5 17.5 L3 16 L8.5 14.5 Z" fill="{color}"/>'
+    )
+
+
+def render_tagline_svg(phase: str, mode: str) -> str:
+    """Time-aware rotating greeting + role ribbon with Nanjing observatory phase pill."""
     t = THEMES[mode]
+    info = PHASES[phase]
     lines = [
+        (info["title_en"], f'{info["title_zh"]} · {info["status_zh"]}', info["zh_x"]),
         ("AI Agent Engineering", "构建可验证的多阶段工作流与技能检索", 184),
         ("Embedded & Self-Hosted", "CSAPP · Arch Linux · KVM-over-IP / Headscale", 200),
         ("On-Device Local AI", "零云端端侧离线智能与本地推理探索", 168),
-        ("NJUPT CS · 千心の鱼", "努力学习，好好吃饭 · renyxin.cc", 172),
     ]
     items_svg = []
     for idx, (en, zh, zh_x) in enumerate(lines):
-        # Negative delay so slide 0 starts already visible at t=0 (zero blank flash!)
         delay = idx * 4.0 - 0.6
         items_svg.append(
             f'<g class="slide" style="animation-delay:{delay:.1f}s">'
@@ -345,7 +446,12 @@ def render_tagline_svg(mode: str) -> str:
             f'</g>'
         )
     slides = "\n  ".join(items_svg)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 32" width="880" height="32" role="img" aria-label="Dynamic role tagline for r-y-ren">
+    phase_icon = render_phase_icon(phase, t["amber"])
+    badge_text = escape(info["badge"])
+    badge_w = int(len(info["badge"]) * 6.4 + 26)
+    badge_x = 878 - badge_w
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 34" width="880" height="34" role="img" aria-label="Dynamic Nanjing observatory greeting and role tagline">
   <style>
     .mono {{ font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }}
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }}
@@ -356,32 +462,42 @@ def render_tagline_svg(mode: str) -> str:
       25%  {{ opacity: 0; transform: translateY(-6px); }}
       100% {{ opacity: 0; transform: translateY(-6px); }}
     }}
-    @keyframes starBreath {{
-      0%, 100% {{ opacity: 0.5; transform: scale(0.92); }}
-      50%      {{ opacity: 1;   transform: scale(1.12); }}
+    @keyframes celestialBreath {{
+      0%, 100% {{ opacity: 0.55; transform: scale(0.94); }}
+      50%      {{ opacity: 1;    transform: scale(1.08); }}
+    }}
+    @keyframes dotBeat {{
+      0%, 100% {{ opacity: 0.35; }}
+      50%      {{ opacity: 1; }}
     }}
     .slide {{
       opacity: 0;
       animation: cycleLine 16s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }}
-    .star-mark {{
+    .celestial {{
       transform-origin: 10px 16px;
-      animation: starBreath 3.2s ease-in-out infinite;
+      animation: celestialBreath 3.4s ease-in-out infinite;
+    }}
+    .pdot {{
+      animation: dotBeat 2.6s ease-in-out infinite;
     }}
     @media (prefers-reduced-motion: reduce) {{
       .slide {{ animation: none; }}
       .slide:first-of-type {{ opacity: 1; }}
-      .star-mark {{ animation: none; opacity: 0.9; }}
+      .celestial, .pdot {{ animation: none; opacity: 0.9; }}
     }}
   </style>
-  <path class="star-mark" d="M10 9 L11.5 14.5 L17 16 L11.5 17.5 L10 23 L8.5 17.5 L3 16 L8.5 14.5 Z" fill="{t["amber"]}"/>
+  {phase_icon}
   {slides}
+  <!-- Subtle right-aligned current Nanjing phase pill -->
+  <rect x="{badge_x}" y="6" width="{badge_w}" height="21" rx="10.5" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
+  <circle class="pdot" cx="{badge_x + 11}" cy="16.5" r="2.6" fill="{t["amber"]}"/>
+  <text x="{badge_x + 19}" y="20" class="mono" font-size="9.8" fill="{t["muted"]}">{badge_text}</text>
 </svg>
 '''
 
 
 def render_focus_svg(mode: str) -> str:
-    """Animated three-column focus pillars with living stroke micro-motion & hairline sheen."""
     t = THEMES[mode]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 86" width="880" height="86" role="img" aria-label="Core Focus Areas">
   <defs>
@@ -430,7 +546,6 @@ def render_focus_svg(mode: str) -> str:
     <rect class="glint" x="0" y="0.5" width="240" height="2" fill="url(#topGlint_{mode})"/>
   </g>
 
-  <!-- Pillar 1: AI Agent Engineering -->
   <g>
     <g transform="translate(22, 26)" fill="none" stroke="{t["slate"]}" stroke-width="1.5" stroke-linecap="round">
       <path d="M5.2 4h5.6M4.5 5.6l2.6 4.8M11.5 5.6L8.9 10.4" opacity="0.55"/>
@@ -444,7 +559,6 @@ def render_focus_svg(mode: str) -> str:
 
   <line x1="293.3" y1="18" x2="293.3" y2="68" stroke="{t["hairline"]}" stroke-width="1"/>
 
-  <!-- Pillar 2: Embedded & Self-Hosted -->
   <g>
     <g transform="translate(315, 26)" fill="none" stroke="{t["amber"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/>
@@ -457,7 +571,6 @@ def render_focus_svg(mode: str) -> str:
 
   <line x1="586.7" y1="18" x2="586.7" y2="68" stroke="{t["hairline"]}" stroke-width="1"/>
 
-  <!-- Pillar 3: On-Device Local AI -->
   <g>
     <g transform="translate(609, 26)" fill="none" stroke="{t["slate"]}" stroke-width="1.5" stroke-linecap="round">
       <rect x="4" y="1.8" width="8" height="12.4" rx="1.8"/>
@@ -472,7 +585,6 @@ def render_focus_svg(mode: str) -> str:
 
 
 def render_project_card(proj: dict, idx: int, stars: int, mode: str) -> str:
-    """Animated clickable gallery card: 100% legible at t=0 with breathing bar, icon bob & foil sheen."""
     t = THEMES[mode]
     accent = t[proj["accent"]]
     pill_text = f"★ {stars}" if stars > 0 else proj["tag"]
@@ -526,10 +638,8 @@ def render_project_card(proj: dict, idx: int, stars: int, mode: str) -> str:
     <rect class="foil" x="0" y="0" width="120" height="128" fill="url(#sheen_{proj["slug"]}_{mode})"/>
   </g>
 
-  <!-- Quiet breathing watercolor accent stripe -->
   <rect class="bar" x="1" y="18" width="3" height="92" rx="1.5" fill="{accent}"/>
 
-  <!-- Header Row -->
   <g transform="translate(20, 19)">
     <g class="iflt" fill="none" stroke="{accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       {ICONS[proj["icon"]]}
@@ -537,15 +647,12 @@ def render_project_card(proj: dict, idx: int, stars: int, mode: str) -> str:
   </g>
   <text x="44" y="32" class="sans" font-size="14.5" font-weight="600" fill="{t["text"]}">{escape(proj["name"])}</text>
 
-  <!-- Subtle Right Pill -->
   <rect x="{pill_x}" y="16" width="{pill_w}" height="22" rx="11" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
   <text x="{pill_x + pill_w / 2:.1f}" y="30.5" text-anchor="middle" class="mono" font-size="10.5" fill="{t["amber"] if stars > 0 else t["sub"]}">{escape(pill_text)}</text>
 
-  <!-- Bilingual Description -->
   <text x="20" y="59" class="sans" font-size="12" fill="{t["text"]}" opacity="0.9">{escape(proj["en"])}</text>
   <text x="20" y="80" class="sans" font-size="11.5" fill="{t["sub"]}">{escape(proj["zh"])}</text>
 
-  <!-- Bottom Meta Row -->
   <line x1="20" y1="96" x2="412" y2="96" stroke="{t["hairline"]}" stroke-width="1"/>
   <circle class="ldot" cx="25" cy="111" r="3.8" fill="{proj["lang_color"]}"/>
   <text x="35" y="114.5" class="mono" font-size="11" fill="{t["sub"]}">{escape(proj["lang"])}</text>
@@ -555,7 +662,6 @@ def render_project_card(proj: dict, idx: int, stars: int, mode: str) -> str:
 
 
 def render_metrics_ribbon(metrics: dict, mode: str) -> str:
-    """Animated editorial metrics ribbon: immediately legible with traveling sheen & live pulse."""
     t = THEMES[mode]
     kpis = [
         (f'{metrics["total_contributions"]:,}', "Contributions (1Y)", t["amber"]),
@@ -656,66 +762,15 @@ def render_metrics_ribbon(metrics: dict, mode: str) -> str:
 '''
 
 
-def render_borderless_snake(metrics: dict, mode: str) -> str:
-    t = THEMES[mode]
-    weeks = metrics["weeks"][-52:]
-    cell = 12
-    gap = 4
-    step = cell + gap
-    pad_x = 12
-    pad_y = 10
-    width = pad_x * 2 + len(weeks) * step - gap
-    height = pad_y * 2 + 7 * step - gap
-
-    rects = []
-    for w_idx, w in enumerate(weeks):
-        for d_idx, day in enumerate(w["contributionDays"]):
-            x = pad_x + w_idx * step
-            y = pad_y + d_idx * step
-            color = t["dots"].get(day.get("contributionLevel", "NONE"), t["dots"]["NONE"])
-            rects.append(
-                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{color}"/>'
-            )
-
-    pts = []
-    for row in range(7):
-        y = pad_y + row * step
-        x_left = pad_x
-        x_right = pad_x + (len(weeks) - 1) * step
-        if row % 2 == 0:
-            pts.extend([(x_left, y), (x_right, y)])
-        else:
-            pts.extend([(x_right, y), (x_left, y)])
-    path_d = "M " + " L ".join(f"{px},{py}" for px, py in pts)
-
-    grid_svg = "\n  ".join(rects)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Contribution grid snake for {USERNAME}">
-  {grid_svg}
-  <path id="sp_{mode}" d="{path_d}" fill="none" stroke="none"/>
-  <g>
-    <rect width="10" height="10" x="1" y="1" rx="2" fill="{t["snake_tail"]}" opacity="0.55">
-      <animateMotion dur="32s" repeatCount="indefinite" begin="-0.60s"><mpath href="#sp_{mode}"/></animateMotion>
-    </rect>
-    <rect width="11" height="11" x="0.5" y="0.5" rx="2.2" fill="{t["snake_body"]}" opacity="0.78">
-      <animateMotion dur="32s" repeatCount="indefinite" begin="-0.40s"><mpath href="#sp_{mode}"/></animateMotion>
-    </rect>
-    <rect width="12" height="12" rx="2.5" fill="{t["snake_body"]}">
-      <animateMotion dur="32s" repeatCount="indefinite" begin="-0.20s"><mpath href="#sp_{mode}"/></animateMotion>
-    </rect>
-    <rect width="12" height="12" rx="2.5" fill="{t["snake_head"]}">
-      <animateMotion dur="32s" repeatCount="indefinite"><mpath href="#sp_{mode}"/></animateMotion>
-    </rect>
-  </g>
-</svg>
-'''
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update animated r-y-ren editorial profile SVGs")
+    parser = argparse.ArgumentParser(description="Update time-dynamic r-y-ren profile assets")
     parser.add_argument("--input", type=Path, help="Optional cached GraphQL JSON file")
+    parser.add_argument("--readme", type=Path, default=Path("README.md"))
     parser.add_argument("--assets-dir", type=Path, default=Path("assets"))
-    parser.add_argument("--render-initial-snake", action="store_true")
+    parser.add_argument("--phase", default="auto", choices=["auto", "dawn", "day", "dusk", "night"])
     args = parser.parse_args()
+
+    phase = detect_phase(args.phase)
 
     if args.input:
         data = json.loads(args.input.read_text(encoding="utf-8"))
@@ -731,8 +786,10 @@ def main() -> int:
     proj_dir = assets / "projects"
     proj_dir.mkdir(parents=True, exist_ok=True)
 
+    readme_changed = update_readme_scene(args.readme, phase)
+
     for mode in ("dark", "light"):
-        (assets / f"tagline-{mode}.svg").write_text(render_tagline_svg(mode), encoding="utf-8")
+        (assets / f"tagline-{mode}.svg").write_text(render_tagline_svg(phase, mode), encoding="utf-8")
         (assets / f"focus-{mode}.svg").write_text(render_focus_svg(mode), encoding="utf-8")
         (assets / f"metrics-{mode}.svg").write_text(render_metrics_ribbon(metrics, mode), encoding="utf-8")
         for idx, proj in enumerate(FEATURED_PROJECTS):
@@ -740,14 +797,10 @@ def main() -> int:
             (proj_dir / f'{proj["slug"]}-{mode}.svg').write_text(
                 render_project_card(proj, idx, stars, mode), encoding="utf-8"
             )
-        if args.render_initial_snake:
-            (assets / f"snake-{mode}.svg").write_text(
-                render_borderless_snake(metrics, mode), encoding="utf-8"
-            )
 
     print(
-        f"Updated animated editorial SVGs for {USERNAME}: "
-        f"{metrics['total_contributions']} contributions, {metrics['commits_year']} commits."
+        f"Updated time-dynamic profile for {USERNAME}: phase={phase}, "
+        f"readme_changed={readme_changed}, contributions={metrics['total_contributions']}."
     )
     return 0
 

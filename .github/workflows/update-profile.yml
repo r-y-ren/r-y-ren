@@ -1,10 +1,33 @@
-name: Update Profile Showcase
+name: Update Time-Dynamic Profile
 
 on:
   schedule:
-    # Daily at 20:00 UTC (04:00 CST)
-    - cron: "0 20 * * *"
+    # 05:00 CST (21:00 UTC) -> Dawn · 黎明晨曦
+    - cron: "0 21 * * *"
+    # 09:00 CST (01:00 UTC) -> Day  · 清透白昼
+    - cron: "0 1 * * *"
+    # 17:00 CST (09:00 UTC) -> Dusk · 琥珀暮色
+    - cron: "0 9 * * *"
+    # 20:00 CST (12:00 UTC) -> Night · 银河星夜
+    - cron: "0 12 * * *"
   workflow_dispatch:
+    inputs:
+      phase:
+        description: "Optional scene override (auto follows UTC+8 Beijing Time)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - dawn
+          - day
+          - dusk
+          - night
+      refresh_snake:
+        description: "Also regenerate contribution snake SVGs"
+        required: false
+        default: true
+        type: boolean
   push:
     branches:
       - main
@@ -16,7 +39,7 @@ permissions:
 
 jobs:
   update:
-    name: Refresh Project Cards, Metrics Ribbon & Snake
+    name: Sync Scene, Telemetry & Contribution Snake
     runs-on: ubuntu-latest
 
     steps:
@@ -28,13 +51,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh Editorial Metrics & Project Cards
+      - name: Switch Time-of-Day Scene & Refresh Editorial SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: r-y-ren
-        run: python3 scripts/update_profile.py --assets-dir assets
+        run: |
+          PHASE="${{ inputs.phase || 'auto' }}"
+          python3 scripts/update_profile.py --readme README.md --assets-dir assets --phase "$PHASE"
 
-      - name: Generate Contribution Grid Snake (Dark & Light)
+      - name: Generate Contribution Grid Snake (Dawn daily run or manual trigger)
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.refresh_snake != false ||
+          github.event_name == 'push' ||
+          github.event.schedule == '0 21 * * *'
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: r-y-ren
@@ -47,10 +76,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/tagline-*.svg assets/metrics-*.svg assets/focus-*.svg assets/projects/*.svg assets/snake-*.svg
+          git add README.md assets/tagline-*.svg assets/metrics-*.svg assets/focus-*.svg assets/projects/*.svg assets/snake-*.svg
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: refresh profile metrics & contribution snake [skip ci]"
+          git commit -m "chore: sync observatory scene & profile telemetry [skip ci]"
           git push

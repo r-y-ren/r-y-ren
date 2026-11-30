@@ -43,10 +43,8 @@
     <rect class="foil" x="0" y="0" width="120" height="128" fill="url(#sheen_renyxin_light)"/>
   </g>
 
-  <!-- Quiet breathing watercolor accent stripe -->
   <rect class="bar" x="1" y="18" width="3" height="92" rx="1.5" fill="#9c6d32"/>
 
-  <!-- Header Row -->
   <g transform="translate(20, 19)">
     <g class="iflt" fill="none" stroke="#9c6d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 1.8 L9.4 6.6 L14.2 8 L9.4 9.4 L8 14.2 L6.6 9.4 L1.8 8 L6.6 6.6 Z"/>
@@ -54,15 +52,12 @@
   </g>
   <text x="44" y="32" class="sans" font-size="14.5" font-weight="600" fill="#1b2430">renyxin</text>
 
-  <!-- Subtle Right Pill -->
   <rect x="308" y="16" width="104" height="22" rx="11" fill="#f1f5f9" stroke="#d6e0eb" stroke-width="1"/>
   <text x="360.0" y="30.5" text-anchor="middle" class="mono" font-size="10.5" fill="#546375">renyxin.cc ↗</text>
 
-  <!-- Bilingual Description -->
   <text x="20" y="59" class="sans" font-size="12" fill="#1b2430" opacity="0.9">Handcrafted personal observatory site · renyxin.cc</text>
   <text x="20" y="80" class="sans" font-size="11.5" fill="#546375">从零打造的「星穹档案」个人主页，3D 星野与学习日志</text>
 
-  <!-- Bottom Meta Row -->
   <line x1="20" y1="96" x2="412" y2="96" stroke="#e6ecf3" stroke-width="1"/>
   <circle class="ldot" cx="25" cy="111" r="3.8" fill="#4a86cf"/>
   <text x="35" y="114.5" class="mono" font-size="11" fill="#546375">Astro · TypeScript</text>
