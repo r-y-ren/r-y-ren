@@ -1,7 +1,7 @@
 <!-- SCENE:START -->
 <p align="center">
-  <a href="https://renyxin.cc" title="renyxin.cc · Good Day · 清透白昼 (UTC+8)">
-    <img alt="renyxin · 千心の鱼 — Good Day · 清透白昼" src="./assets/scenes/banner-day.webp" width="100%" />
+  <a href="https://renyxin.cc" title="renyxin.cc · Live Nanjing Observatory">
+    <img alt="renyxin · 千心の鱼 — Live Nanjing Observatory" src="https://gh.renyxin.cc/banner.webp" width="100%" />
   </a>
 </p>
 <!-- SCENE:END -->
@@ -10,9 +10,9 @@
 
 <!-- TAGLINE:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tagline-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/tagline-light.svg" />
-  <img alt="Dynamic Nanjing observatory greeting and role tagline" src="./assets/tagline-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://gh.renyxin.cc/tagline.svg?theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://gh.renyxin.cc/tagline.svg?theme=light" />
+  <img alt="Live Nanjing observatory greeting and role tagline" src="https://gh.renyxin.cc/tagline.svg?theme=dark" width="100%" />
 </picture>
 <!-- TAGLINE:END -->
 
