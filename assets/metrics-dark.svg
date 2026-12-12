@@ -59,5 +59,5 @@
   <circle cx="561.2" cy="99" r="3.4" fill="#4fa8c9"/><text x="569.2" y="102.5" class="mono" font-size="10.5" fill="#95a3b5">Go 2.6%</text>
   <circle cx="632.0" cy="99" r="3.4" fill="#7c8a9b"/><text x="640.0" y="102.5" class="mono" font-size="10.5" fill="#95a3b5">Other 3.7%</text>
   <circle class="ldot" cx="748" cy="99" r="3" fill="#7fa4c8"/>
-  <text x="856" y="102.5" text-anchor="end" class="mono" font-size="10" fill="#6e7c8e">synced 2026-12-11</text>
+  <text x="856" y="102.5" text-anchor="end" class="mono" font-size="10" fill="#6e7c8e">synced 2026-12-12</text>
 </svg>
