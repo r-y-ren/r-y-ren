@@ -56,8 +56,8 @@ jobs:
           github_user_name: r-y-ren
           github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
-            assets/snake-dark.svg?color_snake=#e6b87d&color_dots=#161b22,#243449,#385370,#577b9e,#89aecf
-            assets/snake-light.svg?color_snake=#b88644&color_dots=#edf1f5,#cddae7,#97b3cc,#5f84a6,#385878
+            assets/snake-dark.svg?color_snake=#e6c98f&color_dots=#1c1520,#3d1d24,#6e2629,#a83532,#e85245
+            assets/snake-light.svg?color_snake=#c43b31&color_dots=#f3ece0,#edd2c0,#e3a08d,#d86b5a,#b8342b
 
       - name: Commit updates
         run: |
@@ -143,8 +143,8 @@ jobs:
           github_user_name: r-y-ren
           github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
-            assets/snake-dark.svg?color_snake=#e6b87d&color_dots=#161b22,#243449,#385370,#577b9e,#89aecf
-            assets/snake-light.svg?color_snake=#b88644&color_dots=#edf1f5,#cddae7,#97b3cc,#5f84a6,#385878
+            assets/snake-dark.svg?color_snake=#e6c98f&color_dots=#1c1520,#3d1d24,#6e2629,#a83532,#e85245
+            assets/snake-light.svg?color_snake=#c43b31&color_dots=#f3ece0,#edd2c0,#e3a08d,#d86b5a,#b8342b
 
       - name: Commit updates
         run: |
@@ -184,8 +184,8 @@ def main() -> int:
             raise SystemExit("ERROR: GitHub README external images require an https:// URL.")
         scene_html = (
             '<p align="center">\n'
-            '  <a href="https://renyxin.cc" title="renyxin.cc · Live Nanjing Observatory">\n'
-            f'    <img alt="renyxin · 千心の鱼 — Live Nanjing Observatory" src="{base}/banner.webp" width="100%" />\n'
+            '  <a href="https://renyxin.cc" title="renyxin.cc · 往生堂观星阁 · Live Nanjing Observatory">\n'
+            f'    <img alt="renyxin · 千心の鱼 — 往生堂观星阁 · Live Nanjing Observatory" src="{base}/banner.webp" width="100%" />\n'
             '  </a>\n'
             '</p>'
         )

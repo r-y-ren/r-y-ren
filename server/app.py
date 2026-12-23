@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dynamic Observatory Server for r-y-ren's GitHub Profile.
+"""Dynamic Observatory Server for r-y-ren's GitHub Profile (往生堂观星阁).
 
 Zero external dependencies (Python 3.12 stdlib only).
 Serves real-time Nanjing (UTC+8) astronomical phase banners (Dawn / Day / Dusk / Night)
@@ -87,46 +87,48 @@ PHASES = {
         "file": "banner-dawn.webp",
         "title_en": "Good Morning",
         "title_zh": "黎明晨曦",
-        "status_zh": "晨雾未散，南京观测站开启新的一天",
+        "status_zh": "晓雾拂梅，观星阁启新晨",
         "zh_x": 124,
     },
     "day": {
         "file": "banner-day.webp",
         "title_en": "Good Day",
         "title_zh": "清透白昼",
-        "status_zh": "海风晴空，专注编码与系统打磨",
+        "status_zh": "晴岚映檐，专注编码与系统打磨",
         "zh_x": 100,
     },
     "dusk": {
         "file": "banner-dusk.webp",
         "title_en": "Golden Hour",
-        "title_zh": "琥珀暮色",
-        "status_zh": "晚霞铺满海面，灯塔与提灯渐次亮起",
+        "title_zh": "绯霞暮色",
+        "status_zh": "绯霞满水，提灯与朱檐渐次亮起",
         "zh_x": 120,
     },
     "night": {
         "file": "banner-night.webp",
         "title_en": "Starry Night",
-        "title_zh": "银河星夜",
-        "status_zh": "深空观测时刻，提灯映照代码与星轨",
+        "title_zh": "星河夜檐",
+        "status_zh": "星河垂檐，提灯映照代码与星轨",
         "zh_x": 124,
     },
 }
 
 THEMES = {
     "dark": {
-        "sub": "#95a3b5",
-        "muted": "#6e7c8e",
-        "amber": "#dfb47a",
-        "pill_bg": "#182230",
-        "pill_border": "#273548",
+        "sub": "#c2b3a3",
+        "muted": "#8d7e73",
+        "gold": "#e6c98f",
+        "cinnabar": "#f06d5a",
+        "pill_bg": "#221625",
+        "pill_border": "#51383c",
     },
     "light": {
-        "sub": "#546375",
-        "muted": "#758496",
-        "amber": "#9c6d32",
-        "pill_bg": "#f1f5f9",
-        "pill_border": "#d6e0eb",
+        "sub": "#5f4c48",
+        "muted": "#8a766d",
+        "gold": "#9e7334",
+        "cinnabar": "#c43b31",
+        "pill_bg": "#f3e8d7",
+        "pill_border": "#dcc5a4",
     },
 }
 
@@ -169,7 +171,6 @@ class WeatherStore:
                 self._data = fetched
                 self._expires_at = now + WEATHER_TTL_SEC
             else:
-                # Short retry backoff while keeping any stale value available
                 self._expires_at = now + 120
             return self._data
 
@@ -181,7 +182,7 @@ class WeatherStore:
             f"&daily=sunrise,sunset"
             f"&timezone=Asia%2FShanghai&forecast_days=1"
         )
-        req = urllib.request.Request(url, headers={"User-Agent": "r-y-ren-observatory/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "r-y-ren-observatory/2.0"})
         try:
             with urllib.request.urlopen(req, timeout=4.5) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
@@ -226,11 +227,6 @@ def resolve_phase(now_cst: dt.datetime, weather: dict | None, override: str | No
     ss = _hhmm_to_minutes(weather["sunset"]) if weather else None
 
     if sr is not None and ss is not None:
-        # Astronomical Nanjing phase windows:
-        # Dawn: sunrise - 45m .. sunrise + 75m
-        # Day : sunrise + 75m .. sunset  - 45m
-        # Dusk: sunset  - 45m .. sunset  + 45m
-        # Night: everything else
         if sr - 45 <= mins < sr + 75:
             return "dawn"
         if sr + 75 <= mins < ss - 45:
@@ -239,7 +235,6 @@ def resolve_phase(now_cst: dt.datetime, weather: dict | None, override: str | No
             return "dusk"
         return "night"
 
-    # Clean fixed fallback if astronomical data unavailable
     h = now_cst.hour
     if 5 <= h < 9:
         return "dawn"
@@ -250,35 +245,40 @@ def resolve_phase(now_cst: dt.datetime, weather: dict | None, override: str | No
     return "night"
 
 
-def render_phase_icon(phase: str, color: str) -> str:
+def _plum_rosette(cx: float, cy: float, scale: float, cinnabar: str, gold: str) -> str:
+    petals = "".join(
+        f'<ellipse cx="0" cy="-5.2" rx="2.9" ry="3.8" fill="{cinnabar}" fill-opacity="0.92" transform="rotate({deg})"/>'
+        for deg in (0, 72, 144, 216, 288)
+    )
+    return (
+        f'<g transform="translate({cx:.1f} {cy:.1f}) scale({scale:.2f})">'
+        f'{petals}'
+        f'<circle cx="0" cy="0" r="1.9" fill="{gold}"/>'
+        f'<circle cx="0" cy="0" r="0.8" fill="{cinnabar}"/>'
+        f'</g>'
+    )
+
+
+def render_phase_icon(phase: str, gold: str, cinnabar: str) -> str:
     if phase == "dawn":
         return (
-            f'<g class="celestial" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round">'
+            f'<g class="celestial" fill="none" stroke="{gold}" stroke-width="1.45" stroke-linecap="round">'
             f'<path d="M5 19a5 5 0 0 1 10 0"/>'
-            f'<line x1="2.5" y1="19" x2="17.5" y2="19"/>'
+            f'<line x1="2.5" y1="19" x2="17.5" y2="19" stroke="{cinnabar}"/>'
             f'<line x1="10" y1="9.5" x2="10" y2="11.5"/>'
             f'<line x1="5.2" y1="11.5" x2="6.6" y2="12.9"/>'
             f'<line x1="14.8" y1="11.5" x2="13.4" y2="12.9"/>'
             f'</g>'
         )
-    if phase == "day":
-        return (
-            f'<g class="celestial" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round">'
-            f'<circle cx="10" cy="16" r="3.4"/>'
-            f'<path d="M10 9.6v1.6M10 20.8v1.6M3.6 16h1.6M14.8 16h1.6M5.5 11.5l1.1 1.1M13.4 19.4l1.1 1.1M14.5 11.5l-1.1 1.1M6.6 19.4l-1.1 1.1"/>'
-            f'</g>'
-        )
     if phase == "dusk":
         return (
-            f'<g class="celestial" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round">'
-            f'<path d="M5.2 18.2a4.8 4.8 0 0 1 9.6 0"/>'
+            f'<g class="celestial" fill="none" stroke="{gold}" stroke-width="1.45" stroke-linecap="round">'
+            f'<path d="M5.2 18.2a4.8 4.8 0 0 1 9.6 0" stroke="{cinnabar}"/>'
             f'<line x1="2.5" y1="18.2" x2="17.5" y2="18.2"/>'
-            f'<line x1="5.5" y1="21.2" x2="14.5" y2="21.2" opacity="0.6"/>'
+            f'<line x1="5.5" y1="21.2" x2="14.5" y2="21.2" opacity="0.65"/>'
             f'</g>'
         )
-    return (
-        f'<path class="celestial" d="M10 9 L11.5 14.5 L17 16 L11.5 17.5 L10 23 L8.5 17.5 L3 16 L8.5 14.5 Z" fill="{color}"/>'
-    )
+    return f'<g class="celestial">{_plum_rosette(10, 16.5, 0.85, cinnabar, gold)}</g>'
 
 
 def render_live_tagline_svg(phase: str, mode: str, now_cst: dt.datetime, weather: dict | None) -> str:
@@ -297,7 +297,7 @@ def render_live_tagline_svg(phase: str, mode: str, now_cst: dt.datetime, weather
         (info["title_en"], greeting_zh, info["zh_x"]),
         ("AI Agent Engineering", "构建可验证的多阶段工作流与技能检索", 184),
         ("Embedded & Self-Hosted", "CSAPP · Arch Linux · KVM-over-IP / Headscale", 200),
-        ("On-Device Local AI", "零云端端侧离线智能与本地推理探索", 168),
+        ("On-Device & Web 3D", "零云端端侧离线 AI 与 WebGL / Three.js 交互探索", 164),
     ]
 
     items_svg = []
@@ -305,17 +305,23 @@ def render_live_tagline_svg(phase: str, mode: str, now_cst: dt.datetime, weather
         delay = idx * 4.0 - 0.6
         items_svg.append(
             f'<g class="slide" style="animation-delay:{delay:.1f}s">'
-            f'<text x="26" y="21" class="mono" font-size="12.5" font-weight="600" fill="{t["amber"]}">{escape(en)}</text>'
+            f'<text x="28" y="21" class="mono" font-size="12.5" font-weight="600" fill="{t["gold"]}">{escape(en)}</text>'
             f'<text x="{zh_x}" y="21" class="sans" font-size="12.5" fill="{t["sub"]}">·  {escape(zh)}</text>'
             f'</g>'
         )
 
-    slides = "\n  ".join(items_svg)
-    phase_icon = render_phase_icon(phase, t["amber"])
-    badge_w = int(len(badge_raw) * 6.2 + 26)
+    slides = "\n    ".join(items_svg)
+    phase_icon = render_phase_icon(phase, t["gold"], t["cinnabar"])
+    badge_w = int(len(badge_raw) * 6.2 + 28)
     badge_x = 878 - badge_w
+    clip_w = max(200, badge_x - 38)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 34" width="880" height="34" role="img" aria-label="Live Nanjing observatory status and role tagline">
+  <defs>
+    <clipPath id="liveTagClip_{mode}">
+      <rect x="24" y="0" width="{clip_w}" height="34"/>
+    </clipPath>
+  </defs>
   <style>
     .mono {{ font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }}
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }}
@@ -327,7 +333,7 @@ def render_live_tagline_svg(phase: str, mode: str, now_cst: dt.datetime, weather
       100% {{ opacity: 0; transform: translateY(-6px); }}
     }}
     @keyframes celestialBreath {{
-      0%, 100% {{ opacity: 0.55; transform: scale(0.94); }}
+      0%, 100% {{ opacity: 0.65; transform: scale(0.95); }}
       50%      {{ opacity: 1;    transform: scale(1.08); }}
     }}
     @keyframes dotBeat {{
@@ -339,21 +345,23 @@ def render_live_tagline_svg(phase: str, mode: str, now_cst: dt.datetime, weather
       animation: cycleLine 16s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }}
     .celestial {{
-      transform-origin: 10px 16px;
+      transform-origin: 10px 16.5px;
       animation: celestialBreath 3.4s ease-in-out infinite;
     }}
     .pdot {{ animation: dotBeat 2.4s ease-in-out infinite; }}
     @media (prefers-reduced-motion: reduce) {{
       .slide {{ animation: none; }}
       .slide:first-of-type {{ opacity: 1; }}
-      .celestial, .pdot {{ animation: none; opacity: 0.9; }}
+      .celestial, .pdot {{ animation: none; opacity: 0.92; }}
     }}
   </style>
   {phase_icon}
-  {slides}
-  <rect x="{badge_x}" y="6" width="{badge_w}" height="21" rx="10.5" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
-  <circle class="pdot" cx="{badge_x + 11}" cy="16.5" r="2.6" fill="{t["amber"]}"/>
-  <text x="{badge_x + 19}" y="20" class="mono" font-size="9.8" fill="{t["muted"]}">{escape(badge_raw)}</text>
+  <g clip-path="url(#liveTagClip_{mode})">
+    {slides}
+  </g>
+  <rect x="{badge_x}" y="6" width="{badge_w}" height="22" rx="11" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
+  <circle class="pdot" cx="{badge_x + 11.5}" cy="17" r="2.6" fill="{t["cinnabar"]}"/>
+  <text x="{badge_x + 20}" y="20.5" class="mono" font-size="9.8" fill="{t["gold"]}">{escape(badge_raw)}</text>
 </svg>
 '''
 
@@ -363,34 +371,45 @@ PREVIEW_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>r-y-ren · Dynamic Observatory Server</title>
+<title>r-y-ren · 往生堂观星阁 Dynamic Observatory</title>
 <style>
-  body { margin: 0; padding: 28px; background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+  body { margin: 0; padding: 30px 24px; background: radial-gradient(120% 90% at 100% 0%, #2a1522 0%, #120d17 55%, #0c0912 100%); color: #f3ead8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; min-height: 100vh; box-sizing: border-box; transition: background 0.25s ease, color 0.25s ease; }
+  body.light { background: #fbf7ef; color: #24171a; }
   .wrap { max-width: 900px; margin: 0 auto; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .seal { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 5px; background: #9e2a23; border: 1px solid #e6c98f; color: #faf2e4; font-family: Georgia, "Noto Serif SC", serif; font-weight: 700; font-size: 13px; }
+  .title { font-family: Georgia, "Noto Serif SC", serif; font-size: 17px; letter-spacing: 0.08em; }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  button { background: #182230; color: #e6edf3; border: 1px solid #2b3a4f; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
-  button.active { border-color: #dfb47a; color: #dfb47a; }
-  img { width: 100%; display: block; border-radius: 10px; }
-  pre { background: #111720; border: 1px solid #222d3b; border-radius: 10px; padding: 14px; font-size: 12px; overflow-x: auto; color: #95a3b5; }
+  button { background: #221625; color: #f3ead8; border: 1px solid #51383c; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12.5px; transition: all 0.2s ease; }
+  body.light button { background: #f3e8d7; color: #24171a; border-color: #dcc5a4; }
+  button.active { border-color: #e6c98f; color: #e6c98f; box-shadow: 0 0 12px rgba(216,74,62,0.22); }
+  body.light button.active { border-color: #c43b31; color: #c43b31; }
+  img { width: 100%; display: block; border-radius: 12px; }
+  pre { background: #15101d; border: 1px solid rgba(230,201,143,0.34); border-radius: 10px; padding: 14px; font-size: 12px; overflow-x: auto; color: #c2b3a3; }
+  body.light pre { background: #f7f0e4; border-color: #d4bf9d; color: #5f4c48; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="head">
+    <span class="seal">观</span>
+    <span class="title">往生堂观星阁 · r-y-ren Live Observatory</span>
+  </div>
   <div class="bar">
     <div>
       <button onclick="setPhase('auto')" id="p-auto" class="active">Auto (Live CST)</button>
-      <button onclick="setPhase('dawn')" id="p-dawn">Dawn</button>
-      <button onclick="setPhase('day')" id="p-day">Day</button>
-      <button onclick="setPhase('dusk')" id="p-dusk">Dusk</button>
-      <button onclick="setPhase('night')" id="p-night">Night</button>
+      <button onclick="setPhase('dawn')" id="p-dawn">Dawn · 晨曦</button>
+      <button onclick="setPhase('day')" id="p-day">Day · 白昼</button>
+      <button onclick="setPhase('dusk')" id="p-dusk">Dusk · 绯霞</button>
+      <button onclick="setPhase('night')" id="p-night">Night · 星河</button>
     </div>
     <div>
-      <button onclick="setTheme('dark')" id="t-dark" class="active">Dark</button>
-      <button onclick="setTheme('light')" id="t-light">Light</button>
+      <button onclick="setTheme('dark')" id="t-dark" class="active">Dark · 黑曜朱金</button>
+      <button onclick="setTheme('light')" id="t-light">Light · 宣纸朱墨</button>
     </div>
   </div>
   <img id="banner" src="/banner.webp" alt="live banner" style="margin-bottom:14px" />
-  <img id="tagline" src="/tagline.svg?theme=dark" alt="live tagline" style="margin-bottom:16px" />
+  <img id="tagline" src="/tagline.svg?theme=dark" alt="live tagline" style="margin-bottom:16px;border-radius:0" />
   <pre id="status">Loading /status.json ...</pre>
 </div>
 <script>
@@ -410,8 +429,7 @@ PREVIEW_HTML = """<!DOCTYPE html>
   }
   function setTheme(t) {
     curTheme = t;
-    document.body.style.background = t === 'dark' ? '#0d1117' : '#ffffff';
-    document.body.style.color = t === 'dark' ? '#e6edf3' : '#1f2328';
+    document.body.classList.toggle('light', t === 'light');
     ['dark','light'].forEach(k => document.getElementById('t-'+k).classList.toggle('active', k===t));
     refresh();
   }
@@ -432,7 +450,6 @@ class ObservatoryHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
-        # Ensure GitHub Camo & proxies always revalidate fresh time-of-day content
         self.send_header("Cache-Control", "no-cache, no-store, must-revalidate, max-age=0, s-maxage=0")
         self.send_header("Pragma", "no-cache")
         self.send_header("Expires", "0")

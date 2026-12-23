@@ -1,7 +1,7 @@
 <!-- SCENE:START -->
 <p align="center">
-  <a href="https://renyxin.cc" title="renyxin.cc · Live Nanjing Observatory">
-    <img alt="renyxin · 千心の鱼 — Live Nanjing Observatory" src="https://gh.renyxin.cc/banner.webp" width="100%" />
+  <a href="https://renyxin.cc" title="renyxin.cc · 往生堂观星阁 · Live Nanjing Observatory">
+    <img alt="renyxin · 千心の鱼 — 往生堂观星阁 · Live Nanjing Observatory" src="https://gh.renyxin.cc/banner.webp" width="100%" />
   </a>
 </p>
 <!-- SCENE:END -->
@@ -16,7 +16,7 @@
 </picture>
 <!-- TAGLINE:END -->
 
-CS undergrad at **NJUPT** (Nanjing) — building verifiable AI Agent workflows, offline on-device AI, and self-hosted hardware systems.
+NJUPT CS undergrad (Nanjing) — crafting verifiable AI Agent workflows, offline on-device AI, self-hosted hardware systems, and interactive Web 3D experiences.
 
 [renyxin.cc](https://renyxin.cc) &nbsp;·&nbsp; [r.y.renxin@gmail.com](mailto:r.y.renxin@gmail.com) &nbsp;·&nbsp; [Repositories](https://github.com/r-y-ren?tab=repositories)
 
@@ -28,7 +28,7 @@ CS undergrad at **NJUPT** (Nanjing) — building verifiable AI Agent workflows, 
   </picture>
 </p>
 
-#### Selected Work · 精选项目
+#### ✦ 器物卷 · Selected Work
 
 <p align="center">
   <a href="https://github.com/r-y-ren/extra-conscious">
@@ -78,10 +78,10 @@ CS undergrad at **NJUPT** (Nanjing) — building verifiable AI Agent workflows, 
 </p>
 
 <p align="center">
-  <sub>More orbits: <a href="https://github.com/r-y-ren/web-3d-stack">web-3d-stack</a> (Three.js / WebGPU) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/faceswap-workflows">faceswap-workflows</a> (ComfyUI · ★ 3) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/my-plugin">my-plugin</a> (Local Tooling)</sub>
+  <sub>More orbits: <a href="https://github.com/r-y-ren/threejs-skills">threejs-skills</a> (★1) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/web-3d-stack">web-3d-stack</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/faceswap-workflows">faceswap-workflows</a> (★3) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/my-plugin">my-plugin</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/contest-compass-arc-prize-2026">arc-prize-2026</a></sub>
 </p>
 
-#### Activity · 贡献与语言光谱
+#### ✦ 观星录 · Activity & Spectrum
 
 <p align="center">
   <picture>
@@ -100,5 +100,5 @@ CS undergrad at **NJUPT** (Nanjing) — building verifiable AI Agent workflows, 
 </p>
 
 <p align="right">
-  <sub><i>Ad Astra · 努力学习，好好吃饭</i></sub>
+  <sub><i>Ad Astra · 往生堂观星阁 · 努力学习，好好吃饭</i></sub>
 </p>

@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 116" width="880" height="116" role="img" aria-label="GitHub Activity Metrics and Language Spectrum">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 126" width="880" height="126" role="img" aria-label="GitHub Activity Metrics and Language Spectrum">
   <defs>
+    <linearGradient id="mbg_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdfaf4"/>
+      <stop offset="56%" stop-color="#faf5eb"/>
+      <stop offset="100%" stop-color="#f7f0e4"/>
+    </linearGradient>
     <clipPath id="ribbonBar_light">
-      <rect x="24" y="78" width="832" height="6" rx="3"/>
+      <rect x="26" y="82" width="828" height="6" rx="3"/>
     </clipPath>
     <linearGradient id="barShine_light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#f3d8a1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f3d8a1" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#f3d8a1" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>
@@ -19,7 +24,7 @@
       100% { transform: translateX(920px); }
     }
     @keyframes livePulse {
-      0%, 100% { opacity: 0.3; }
+      0%, 100% { opacity: 0.35; }
       50%      { opacity: 1; }
     }
     .bshine  { animation: shineSlide 5.2s ease-in-out infinite; }
@@ -29,35 +34,36 @@
     }
   </style>
 
-  <rect x="1" y="1" width="878" height="114" rx="12" fill="#fbfcfe" stroke="#dce4ee" stroke-width="1"/>
+  <rect x="1" y="1" width="878" height="124" rx="11" fill="url(#mbg_light)" stroke="#b8936d" stroke-opacity="0.52" stroke-width="1"/>
+  <rect x="5.5" y="5.5" width="869" height="115" rx="7.5" fill="none" stroke="#b8936d" stroke-opacity="0.22" stroke-width="1"/>
+  <g fill="none" stroke="#b8936d" stroke-opacity="0.72" stroke-width="1.25" stroke-linecap="square"><path d="M5.5 23.5V9.5L9.5 5.5H23.5"/><path d="M874.5 23.5V9.5L870.5 5.5H856.5"/><path d="M5.5 102.5V116.5L9.5 120.5H23.5"/><path d="M874.5 102.5V116.5L870.5 120.5H856.5"/></g><g fill="#c43b31" fill-opacity="0.88"><rect x="8.7" y="8.7" width="2.8" height="2.8" transform="rotate(45 10.1 10.1)"/><rect x="868.5" y="114.5" width="2.8" height="2.8" transform="rotate(45 869.9 115.9)"/></g>
+  <g><rect x="16.0" y="13.0" width="18.0" height="18.0" rx="3.2" fill="#c43b31" stroke="#9e7334" stroke-opacity="0.65" stroke-width="0.9"/><text x="25.0" y="26.0" text-anchor="middle" class="serif" font-size="10.4" font-weight="700" fill="#fdfaf4">录</text></g>
 
-  <g><text x="110.0" y="42" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#9c6d32">2,253</text><text x="110.0" y="60" text-anchor="middle" class="sans" font-size="11" fill="#758496">Contributions (1Y)</text></g>
-  <line x1="220.0" y1="18" x2="220.0" y2="62" stroke="#e6ecf3" stroke-width="1"/>
-  <g><text x="330.0" y="42" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#1b2430">2,107</text><text x="330.0" y="60" text-anchor="middle" class="sans" font-size="11" fill="#758496">Commits (1Y)</text></g>
-  <line x1="440.0" y1="18" x2="440.0" y2="62" stroke="#e6ecf3" stroke-width="1"/>
-  <g><text x="550.0" y="42" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#385878">29d</text><text x="550.0" y="60" text-anchor="middle" class="sans" font-size="11" fill="#758496">Best Streak · 1d now</text></g>
-  <line x1="660.0" y1="18" x2="660.0" y2="62" stroke="#e6ecf3" stroke-width="1"/>
-  <g><text x="770.0" y="42" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#1b2430">24</text><text x="770.0" y="60" text-anchor="middle" class="sans" font-size="11" fill="#758496">Public Repos · 111d active</text></g>
+  <g><text x="110.0" y="46" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#9e7334">2,253</text><text x="110.0" y="64" text-anchor="middle" class="sans" font-size="11" fill="#8a766d">Contributions (1Y)</text></g>
+  <line x1="220.0" y1="22" x2="220.0" y2="66" stroke="#e8dcc8" stroke-width="1"/>
+  <g><text x="330.0" y="46" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#24171a">2,107</text><text x="330.0" y="64" text-anchor="middle" class="sans" font-size="11" fill="#8a766d">Commits (1Y)</text></g>
+  <line x1="440.0" y1="22" x2="440.0" y2="66" stroke="#e8dcc8" stroke-width="1"/>
+  <g><text x="550.0" y="46" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#d84a3e">29d</text><text x="550.0" y="64" text-anchor="middle" class="sans" font-size="11" fill="#8a766d">Best Streak · 1d now</text></g>
+  <line x1="660.0" y1="22" x2="660.0" y2="66" stroke="#e8dcc8" stroke-width="1"/>
+  <g><text x="770.0" y="46" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#24171a">24</text><text x="770.0" y="64" text-anchor="middle" class="sans" font-size="11" fill="#8a766d">Public Repos · 110d active</text></g>
 
-  <rect x="24" y="78" width="832" height="6" rx="3" fill="#e5ecf3"/>
+  <rect x="26" y="82" width="828" height="6" rx="3" fill="#ebe0ce"/>
   <g clip-path="url(#ribbonBar_light)">
-    <rect x="24.0" y="78" width="464.0" height="6" fill="#5889b5"/>
-    <rect x="490.0" y="78" width="97.2" height="6" fill="#d6b75c"/>
-    <rect x="589.2" y="78" width="85.1" height="6" fill="#4a86cf"/>
-    <rect x="676.2" y="78" width="61.4" height="6" fill="#9b7ee0"/>
-    <rect x="739.6" y="78" width="61.4" height="6" fill="#c98549"/>
-    <rect x="803.0" y="78" width="19.2" height="6" fill="#4fa8c9"/>
-    <rect x="824.2" y="78" width="31.8" height="6" fill="#7c8a9b"/>
-    <rect class="bshine" x="0" y="78" width="140" height="6" fill="url(#barShine_light)"/>
+    <rect x="26.0" y="82" width="453.8" height="6" fill="#a8742b"/>
+    <rect x="481.8" y="82" width="98.9" height="6" fill="#c43b31"/>
+    <rect x="582.7" y="82" width="86.5" height="6" fill="#366c8c"/>
+    <rect x="671.2" y="82" width="62.5" height="6" fill="#7d4b94"/>
+    <rect x="735.7" y="82" width="62.5" height="6" fill="#b8502e"/>
+    <rect x="800.1" y="82" width="53.9" height="6" fill="#85746a"/>
+    <rect class="bshine" x="0" y="82" width="140" height="6" fill="url(#barShine_light)"/>
   </g>
 
-  <circle cx="28.0" cy="99" r="3.4" fill="#5889b5"/><text x="36.0" y="102.5" class="mono" font-size="10.5" fill="#546375">Python 56.0%</text>
-  <circle cx="130.8" cy="99" r="3.4" fill="#d6b75c"/><text x="138.8" y="102.5" class="mono" font-size="10.5" fill="#546375">JavaScript 11.9%</text>
-  <circle cx="259.2" cy="99" r="3.4" fill="#4a86cf"/><text x="267.2" y="102.5" class="mono" font-size="10.5" fill="#546375">TypeScript 10.5%</text>
-  <circle cx="387.6" cy="99" r="3.4" fill="#9b7ee0"/><text x="395.6" y="102.5" class="mono" font-size="10.5" fill="#546375">Kotlin 7.6%</text>
-  <circle cx="484.0" cy="99" r="3.4" fill="#c98549"/><text x="492.0" y="102.5" class="mono" font-size="10.5" fill="#546375">Java 7.6%</text>
-  <circle cx="567.6" cy="99" r="3.4" fill="#4fa8c9"/><text x="575.6" y="102.5" class="mono" font-size="10.5" fill="#546375">Go 2.5%</text>
-  <circle cx="638.4" cy="99" r="3.4" fill="#7c8a9b"/><text x="646.4" y="102.5" class="mono" font-size="10.5" fill="#546375">Other 3.8%</text>
-  <circle class="ldot" cx="748" cy="99" r="3" fill="#385878"/>
-  <text x="856" y="102.5" text-anchor="end" class="mono" font-size="10" fill="#758496">synced 2026-12-23</text>
+  <circle cx="30.0" cy="105" r="3.4" fill="#a8742b"/><text x="38.0" y="108.5" class="mono" font-size="10.5" fill="#5f4c48">Python 55.0%</text>
+  <circle cx="136.0" cy="105" r="3.4" fill="#c43b31"/><text x="144.0" y="108.5" class="mono" font-size="10.5" fill="#5f4c48">JavaScript 12.2%</text>
+  <circle cx="268.0" cy="105" r="3.4" fill="#366c8c"/><text x="276.0" y="108.5" class="mono" font-size="10.5" fill="#5f4c48">TypeScript 10.7%</text>
+  <circle cx="400.0" cy="105" r="3.4" fill="#7d4b94"/><text x="408.0" y="108.5" class="mono" font-size="10.5" fill="#5f4c48">Kotlin 7.8%</text>
+  <circle cx="499.5" cy="105" r="3.4" fill="#b8502e"/><text x="507.5" y="108.5" class="mono" font-size="10.5" fill="#5f4c48">Java 7.8%</text>
+  <circle cx="586.0" cy="105" r="3.4" fill="#85746a"/><text x="594.0" y="108.5" class="mono" font-size="10.5" fill="#5f4c48">Other 6.5%</text>
+  <circle class="ldot" cx="738" cy="105" r="3" fill="#c43b31"/>
+  <text x="854" y="108.5" text-anchor="end" class="mono" font-size="10" fill="#8a766d">synced 2026-12-23</text>
 </svg>

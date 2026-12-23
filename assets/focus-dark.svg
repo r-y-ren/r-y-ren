@@ -1,16 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 86" width="880" height="86" role="img" aria-label="Core Focus Areas">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 96" width="880" height="96" role="img" aria-label="Core Focus Areas">
   <defs>
+    <linearGradient id="focusBg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1321"/>
+      <stop offset="56%" stop-color="#131120"/>
+      <stop offset="100%" stop-color="#19111d"/>
+    </linearGradient>
+    <radialGradient id="focusGlow_dark" cx="100%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#d84a3e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d84a3e" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="topGlint_dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7fa4c8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#dfb47a" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#7fa4c8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d84a3e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e6c98f" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#d84a3e" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="focusClip_dark">
-      <rect x="1" y="1" width="878" height="84" rx="12"/>
+      <rect x="1" y="1" width="878" height="94" rx="11"/>
     </clipPath>
   </defs>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .serif { font-family: Georgia, "Noto Serif SC", "Songti SC", serif; }
     @keyframes topSweep {
       0%   { transform: translateX(-260px); opacity: 0; }
       15%  { opacity: 1; }
@@ -18,65 +28,69 @@
       100% { transform: translateX(940px); opacity: 0; }
     }
     @keyframes nodePulse {
-      0%, 100% { opacity: 0.35; }
+      0%, 100% { opacity: 0.38; }
       50%      { opacity: 1; }
     }
     @keyframes cpuBeat {
-      0%, 100% { opacity: 0.2; transform: scale(0.75); }
-      50%      { opacity: 0.95; transform: scale(1.12); }
+      0%, 100% { opacity: 0.25; transform: scale(0.78); }
+      50%      { opacity: 0.96; transform: scale(1.12); }
     }
-    @keyframes scanLine {
-      0%, 100% { transform: translateY(0px); opacity: 0.3; }
-      50%      { transform: translateY(7px); opacity: 1; }
+    @keyframes orbGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50%      { opacity: 1; transform: scale(1.1); }
     }
-    .glint { animation: topSweep 6.8s ease-in-out infinite; }
+    .glint { animation: topSweep 6.6s ease-in-out infinite; }
     .n1 { animation: nodePulse 2.4s ease-in-out 0.0s infinite; }
     .n2 { animation: nodePulse 2.4s ease-in-out 0.8s infinite; }
     .n3 { animation: nodePulse 2.4s ease-in-out 1.6s infinite; }
     .core { transform-origin: 8px 8px; animation: cpuBeat 2.6s ease-in-out infinite; }
-    .scan { animation: scanLine 2.4s ease-in-out infinite; }
+    .orb { transform-origin: 8px 8px; animation: orbGlow 2.8s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .glint, .n1, .n2, .n3, .core, .scan { animation: none; }
+      .glint, .n1, .n2, .n3, .core, .orb { animation: none; }
     }
   </style>
 
-  <rect x="1" y="1" width="878" height="84" rx="12" fill="#111720" stroke="#222d3b" stroke-width="1"/>
+  <rect x="1" y="1" width="878" height="94" rx="11" fill="url(#focusBg_dark)" stroke="#e6c98f" stroke-opacity="0.42" stroke-width="1"/>
+  <rect x="5.5" y="5.5" width="869" height="85" rx="7.5" fill="none" stroke="#e6c98f" stroke-opacity="0.16" stroke-width="1"/>
   <g clip-path="url(#focusClip_dark)">
+    <rect x="1" y="1" width="878" height="94" fill="url(#focusGlow_dark)"/>
     <rect class="glint" x="0" y="0.5" width="240" height="2" fill="url(#topGlint_dark)"/>
   </g>
+  <g fill="none" stroke="#e6c98f" stroke-opacity="0.68" stroke-width="1.25" stroke-linecap="square"><path d="M5.5 23.5V9.5L9.5 5.5H23.5"/><path d="M874.5 23.5V9.5L870.5 5.5H856.5"/><path d="M5.5 72.5V86.5L9.5 90.5H23.5"/><path d="M874.5 72.5V86.5L870.5 90.5H856.5"/></g><g fill="#d84a3e" fill-opacity="0.88"><rect x="8.7" y="8.7" width="2.8" height="2.8" transform="rotate(45 10.1 10.1)"/><rect x="868.5" y="84.5" width="2.8" height="2.8" transform="rotate(45 869.9 85.9)"/></g>
+  <g transform="translate(856.0 20.0) scale(0.72)"><ellipse cx="0" cy="-5.2" rx="2.9" ry="3.8" fill="#d84a3e" fill-opacity="0.82" transform="rotate(0)"/><ellipse cx="0" cy="-5.2" rx="2.9" ry="3.8" fill="#d84a3e" fill-opacity="0.82" transform="rotate(72)"/><ellipse cx="0" cy="-5.2" rx="2.9" ry="3.8" fill="#d84a3e" fill-opacity="0.82" transform="rotate(144)"/><ellipse cx="0" cy="-5.2" rx="2.9" ry="3.8" fill="#d84a3e" fill-opacity="0.82" transform="rotate(216)"/><ellipse cx="0" cy="-5.2" rx="2.9" ry="3.8" fill="#d84a3e" fill-opacity="0.82" transform="rotate(288)"/><circle cx="0" cy="0" r="1.9" fill="#e6c98f"/><circle cx="0" cy="0" r="0.8" fill="#d84a3e"/></g>
 
   <g>
-    <g transform="translate(22, 26)" fill="none" stroke="#7fa4c8" stroke-width="1.5" stroke-linecap="round">
+    <g transform="translate(28, 31)" fill="none" stroke="#e6c98f" stroke-width="1.5" stroke-linecap="round">
       <path d="M5.2 4h5.6M4.5 5.6l2.6 4.8M11.5 5.6L8.9 10.4" opacity="0.55"/>
-      <circle cx="3.5" cy="4" r="1.9" fill="#7fa4c8" class="n1"/>
-      <circle cx="12.5" cy="4" r="1.9" fill="#7fa4c8" class="n2"/>
-      <circle cx="8" cy="12" r="1.9" fill="#dfb47a" stroke="#dfb47a" class="n3"/>
+      <circle cx="3.5" cy="4" r="1.9" fill="#e6c98f" class="n1"/>
+      <circle cx="12.5" cy="4" r="1.9" fill="#e6c98f" class="n2"/>
+      <circle cx="8" cy="12" r="2.0" fill="#d84a3e" stroke="#d84a3e" class="n3"/>
     </g>
-    <text x="48" y="37" class="sans" font-size="13" font-weight="600" fill="#e6edf5">AI Agent Engineering</text>
-    <text x="48" y="57" class="sans" font-size="11.5" fill="#95a3b5">可验证工作流与技能检索</text>
+    <text x="54" y="42" class="sans" font-size="13.2" font-weight="600" fill="#f3ead8">AI Agent Engineering</text>
+    <text x="54" y="62" class="sans" font-size="11.5" fill="#c2b3a3">可验证工作流与技能检索</text>
   </g>
 
-  <line x1="293.3" y1="18" x2="293.3" y2="68" stroke="#1d2735" stroke-width="1"/>
+  <line x1="293.3" y1="22" x2="293.3" y2="74" stroke="#2d2233" stroke-width="1"/>
 
   <g>
-    <g transform="translate(315, 26)" fill="none" stroke="#dfb47a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(319, 31)" fill="none" stroke="#f06d5a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/>
-      <rect x="6.2" y="6.2" width="3.6" height="3.6" rx="0.6" fill="#dfb47a" stroke="none" class="core"/>
+      <rect x="6.2" y="6.2" width="3.6" height="3.6" rx="0.6" fill="#e6c98f" stroke="none" class="core"/>
       <path d="M6.3 2v2.2M9.7 2v2.2M6.3 11.8V14M9.7 11.8V14M2 6.3h2.2M2 9.7h2.2M11.8 6.3H14M11.8 9.7H14"/>
     </g>
-    <text x="341" y="37" class="sans" font-size="13" font-weight="600" fill="#e6edf5">Embedded &amp; Self-Hosted</text>
-    <text x="341" y="57" class="sans" font-size="11.5" fill="#95a3b5">CSAPP · Linux · KVM-over-IP</text>
+    <text x="345" y="42" class="sans" font-size="13.2" font-weight="600" fill="#f3ead8">Embedded &amp; Self-Hosted</text>
+    <text x="345" y="62" class="sans" font-size="11.5" fill="#c2b3a3">CSAPP · Linux · KVM-over-IP</text>
   </g>
 
-  <line x1="586.7" y1="18" x2="586.7" y2="68" stroke="#1d2735" stroke-width="1"/>
+  <line x1="586.7" y1="22" x2="586.7" y2="74" stroke="#2d2233" stroke-width="1"/>
 
   <g>
-    <g transform="translate(609, 26)" fill="none" stroke="#7fa4c8" stroke-width="1.5" stroke-linecap="round">
-      <rect x="4" y="1.8" width="8" height="12.4" rx="1.8"/>
-      <line x1="5.6" y1="4.2" x2="10.4" y2="4.2" stroke="#dfb47a" stroke-width="1.2" class="scan"/>
-      <line x1="7" y1="12.2" x2="9" y2="12.2"/>
+    <g transform="translate(612, 31)" fill="none" stroke="#e6c98f" stroke-width="1.45" stroke-linecap="round">
+      <polygon points="8,1.8 14,5.2 14,10.8 8,14.2 2,10.8 2,5.2" stroke="#e6c98f"/>
+      <path d="M8 1.8V8M14 5.2L8 8M2 5.2L8 8M8 8v6.2" stroke-opacity="0.45"/>
+      <circle cx="8" cy="8" r="2.1" fill="#d84a3e" stroke="none" class="orb"/>
     </g>
-    <text x="635" y="37" class="sans" font-size="13" font-weight="600" fill="#e6edf5">On-Device Local AI</text>
-    <text x="635" y="57" class="sans" font-size="11.5" fill="#95a3b5">零云端离线智能与端侧推理</text>
+    <text x="638" y="42" class="sans" font-size="13.2" font-weight="600" fill="#f3ead8">On-Device &amp; Web 3D</text>
+    <text x="638" y="62" class="sans" font-size="11.5" fill="#c2b3a3">端侧离线 AI 与 WebGL / Three.js</text>
   </g>
 </svg>
