@@ -78,7 +78,7 @@ NJUPT CS undergrad (Nanjing) — crafting verifiable AI Agent workflows, offline
 </p>
 
 <p align="center">
-  <sub>More orbits: <a href="https://github.com/r-y-ren/threejs-skills">threejs-skills</a> (★1) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/web-3d-stack">web-3d-stack</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/faceswap-workflows">faceswap-workflows</a> (★3) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/my-plugin">my-plugin</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/contest-compass-arc-prize-2026">arc-prize-2026</a></sub>
+  <sub>More orbits: <a href="https://github.com/r-y-ren/contest-compass-chuangxin2026">uav-emi-testbed</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/pixiv-node-downloader">pixiv-node-downloader</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/threejs-skills">threejs-skills</a> (★1) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/web-3d-stack">web-3d-stack</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/faceswap-workflows">faceswap-workflows</a> (★3) &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/my-plugin">my-plugin</a> &nbsp;·&nbsp; <a href="https://github.com/r-y-ren/contest-compass-arc-prize-2026">arc-prize-2026</a></sub>
 </p>
 
 #### ✦ 观星录 · Activity & Spectrum
